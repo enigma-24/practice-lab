@@ -1,0 +1,28 @@
+# Glossary
+
+- **Tenant** — a clinic; the isolation boundary. Every tenant-scoped row carries `tenant_id`.
+- **Tenant context** — the request-scoped tenant resolved for the current request; fail-closed, so an unresolved context exposes no tenant-scoped rows.
+- **Tenant query filter** — the EF Core global filter applied to every `ITenantScoped` entity, keyed to the tenant context (ADR 0005).
+- **Membership** — a user's link to a tenant, with a role.
+- **Role** — staff role: owner, practitioner, or front desk.
+- **Client record** — a tenant-scoped person with contact details and booking history; exists in v1 without a login.
+- **Client account** — a client-facing login (v1.5), linked to one or more clinic client records; one identity across clinics (ADR 0008).
+- **Practitioner** — a clinician who provides services (RMT, chiropractor, acupuncturist).
+- **Service** — a bookable treatment: duration, price, deposit, buffer.
+- **Availability rule** — a recurring local-time window when a practitioner can be booked.
+- **Time off** — an exception that removes availability.
+- **Slot** — a candidate appointment start time, generated from rules, duration, buffers, existing appointments and time off.
+- **Appointment** — a booking: practitioner, service, client, start/end in UTC, status.
+- **Cancellation policy** — the rule snapshot attached to an appointment (e.g., free cancellation until 24h before; deposit forfeited after).
+- **Deposit** — the amount collected at booking to secure the slot.
+- **No-show fee** — the amount charged when a client does not attend.
+- **Refund** — returning all or part of a payment.
+- **Payment** — a Stripe PaymentIntent record tied to an appointment.
+- **Ledger entry** — a double-entry posting (debit/credit) for a money movement; debits equal credits.
+- **Webhook event** — a signed event from Stripe, stored idempotently by event ID.
+- **Outbox** — a table of events to be processed asynchronously, written in the same transaction as the state change.
+- **Reconciliation** — comparing the ledger with Stripe's balance transactions; recording matches and exceptions.
+- **Exception** — a mismatch or failure that needs a human decision.
+- **Eval case** — a labelled input/expected output pair for measuring an AI feature.
+- **AI run** — a stored AI invocation with input hash, output, model and latency.
+- **Staging / production** — the two deployed environments; promotion is deliberate.
