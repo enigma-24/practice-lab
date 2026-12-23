@@ -8,7 +8,7 @@ GitHub Issues mirror `docs/backlog/v1-tickets.md`. One ticket per branch.
 
 Agent context is git-tracked Markdown in three layers:
 
-- **Entry point** — `CLAUDE.md` is canonical. Read order, non-negotiables, commands.
+- **Entry point** — `AGENTS.md` is canonical; `CLAUDE.md` is a pointer so Claude Code loads it. Read order, non-negotiables, commands.
 - **Knowledge** — `docs/`: brief, charter, architecture, constraints, cost, glossary, backlog, decisions (ADRs), incidents, AI logs, templates. One owner per fact.
 - **Index and state** — `docs/context-map.md` maps every decision to its source and lists what is open; `docs/status.md` records the current ticket, branch, PR and blockers.
 
@@ -26,7 +26,7 @@ Rules:
 
 Do not restate project context in a new-session prompt. The prompt should:
 
-- point the agent at `docs/status.md` and `docs/prompts/cold-start.md`; Claude Code loads `CLAUDE.md` automatically, while other agents may need it named explicitly;
+- point the agent at `docs/status.md` and `docs/prompts/cold-start.md`; Claude Code loads `CLAUDE.md`, which points to `AGENTS.md`; other agents should be pointed at `AGENTS.md` explicitly;
 - state the current task;
 - add only personal or working context that is deliberately not stored in the repository — for example, unfamiliarity with a language, or who commits.
 
@@ -82,7 +82,7 @@ The author is practising, not only shipping. Default to mentoring, not autopilot
 
 External skill packs are **checklists, never policy**. Precedence:
 
-`docs/constraints.md` and `CLAUDE.md` non-negotiables > `docs/charter.md` > `docs/decisions/` ADRs > this file > ticket acceptance criteria > external skills.
+`docs/constraints.md` and `AGENTS.md` non-negotiables > `docs/charter.md` > `docs/decisions/` ADRs > this file > ticket acceptance criteria > external skills.
 
 On conflict the repository wins; record the deviation in the plan and PR. If a skill exposes a genuine gap, that becomes a ticket or ADR — never a silent adoption. A skill may not modify files outside the ticket's approved paths; document changes are proposed for approval.
 
@@ -105,7 +105,7 @@ Manual pilot only: no plugin, no hooks, no auto-invocation. Load at most one or 
 - `domain-modeling` — one session before 2b/3; write to `docs/glossary.md` and `docs/decisions/`.
 - `to-tickets` — tracer-bullet and blocking-edge thinking; keep the combined backlog (deliberate deviation).
 - `code-review` — borrow the Standards/Spec split into one repo-owned review checklist; do not load two review skills.
-- `writing-for-agents` — audit `CLAUDE.md` and `docs/prompts/cold-start.md`.
+- `writing-for-agents` — audit `AGENTS.md`, `CLAUDE.md` and `docs/prompts/cold-start.md`.
 
 Skip `/build auto`, `/ship`, `implement-spec`, `improve-codebase-architecture`, `triage`, `setup-matt-pocock-skills`, and `grill-me` as a default. One owner per gate; never install both packs.
 

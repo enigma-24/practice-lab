@@ -22,6 +22,8 @@ Current state, branch and next ticket are tracked in `docs/status.md`.
 
 | File | Purpose |
 |---|---|
+| `AGENTS.md` | Canonical agent instructions: entry point, non-negotiables, workflow and commands |
+| `CLAUDE.md` | Claude Code pointer to `AGENTS.md` |
 | `docs/project-brief.md` | Why the project exists and success criteria |
 | `docs/charter.md` | Users, v1 scope, out-of-scope, definition of done |
 | `docs/architecture.md` | Components, data model, tenancy, scheduling, payments, AI, platform |

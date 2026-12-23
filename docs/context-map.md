@@ -4,7 +4,7 @@ This file maps every settled decision and constraint to its source of truth. If 
 
 ## How context is stored
 
-Agent context is git-tracked Markdown in three layers: an entry point (`CLAUDE.md`), the knowledge docs under `docs/`, and this file plus `docs/status.md` for the index and current state. One owner per fact; other documents link rather than copy. Start a session with `docs/prompts/cold-start.md`; current state comes from `docs/status.md`.
+Agent context is git-tracked Markdown in three layers: an entry point (`AGENTS.md`, with `CLAUDE.md` as a pointer for Claude Code), the knowledge docs under `docs/`, and this file plus `docs/status.md` for the index and current state. One owner per fact; other documents link rather than copy. Start a session with `docs/prompts/cold-start.md`; current state comes from `docs/status.md`.
 
 ## Decisions and constraints
 
@@ -25,10 +25,10 @@ Agent context is git-tracked Markdown in three layers: an entry point (`CLAUDE.m
 | 13 | Workflow: ticket → branch → PR → CI; ADRs; weekly review; incident drills | `docs/workflow.md` |
 | 14 | Tickets 0b–5 with acceptance criteria | `docs/backlog/v1-tickets.md` |
 | 15 | Roadmap v1 / v1.5 / v2 | `docs/backlog/roadmap.md` |
-| 16 | Public repository discipline: no personal details, local paths or credentials in tracked files | `docs/constraints.md`, `CLAUDE.md` |
+| 16 | Public repository discipline: no personal details, local paths or credentials in tracked files | `docs/constraints.md`, `AGENTS.md` |
 | 17 | Email transport: `IEmailSender` + local Mailpit; auth mail inline; provider deferred | ADR 0006 |
 | 18 | Agent skill packs: manual, pinned, subordinate; one owner per gate | `docs/workflow.md` |
-| 19 | Mentoring mode: alternate per work item; explain before implementing | `docs/workflow.md`, `CLAUDE.md` |
+| 19 | Mentoring mode: alternate per work item; explain before implementing | `docs/workflow.md`, `AGENTS.md` |
 | 20 | Ticket decomposition and branch prefixes | `docs/workflow.md` |
 | 21 | Runtime: .NET 10 LTS for API and worker | ADR 0007 |
 | 22 | Client portal deferred to v1.5; client records vs accounts; one identity store | ADR 0008 |
@@ -63,7 +63,7 @@ A new agent with only this folder should be able to answer:
 10. What are the constraints? → `docs/constraints.md`, `docs/cost.md`
 11. What is open? → this file
 12. What is the first ticket? → `docs/backlog/v1-tickets.md` starts at ticket 0b; the current or next ticket is in `docs/status.md`
-13. What must never be done? → `docs/constraints.md`, `CLAUDE.md`
+13. What must never be done? → `docs/constraints.md`, `AGENTS.md`
 
 Run this list as a drill using `docs/prompts/cold-start.md`; current state comes from `docs/status.md`.
 
