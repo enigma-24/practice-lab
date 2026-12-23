@@ -30,7 +30,7 @@ For decisions, read `docs/decisions/`. For vocabulary, `docs/glossary.md`. For t
 
 ## Workflow
 
-One ticket = one branch = one PR; CI gates merges from ticket 1 onward (manual review until then). ADR for significant decisions. Weekly review. Incident drills. Details in `docs/workflow.md`.
+One ticket = one branch = one PR; CI is the merge gate and branch protection requires the checks to pass. ADR for significant decisions. Weekly review. Incident drills. Details in `docs/workflow.md`.
 
 Context is git-tracked Markdown: this file is the entry point, `docs/` holds the knowledge, `docs/status.md` holds current state. One owner per fact; other documents link rather than copy. Update `docs/status.md` at the end of every session.
 
