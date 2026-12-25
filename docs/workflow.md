@@ -72,6 +72,10 @@ The author is practising, not only shipping. Default to mentoring, not autopilot
 - At the start of each work item, agree who drives: the agent takes plumbing and boilerplate, the author takes core logic; either side can take a whole slice on request.
 - Brief before building: what, why, and the two or three concepts involved. One concept at a time.
 - Explain the why before the how; narrate decisions and diffs.
+- Explain unfamiliar framework types and APIs before using them. Do not assume the author shares the agent's familiarity with a library: define the term first, then use it.
+- Show a worked example with the value it produces — a short snippet plus the object, tree or output that results — rather than only describing behaviour.
+- Walk one method, test or concept per step, and stop for the author's go-ahead before the next.
+- Ask clarifying questions about the depth of explanation and the author's prior familiarity instead of guessing.
 - When the author asks the agent to implement, do it with a short design note and a walkthrough; the author reviews before commit.
 - Review together: the author explains the change back; the agent flags what a senior reviewer would.
 - One decision at a time; recommendation first; no quizzes on untaught material.
