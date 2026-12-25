@@ -8,7 +8,7 @@ GitHub Issues mirror `docs/backlog/v1-tickets.md`. One ticket per branch.
 
 Agent context is git-tracked Markdown in three layers:
 
-- **Entry point** — `CLAUDE.md` is canonical. Read order, non-negotiables, commands.
+- **Entry point** — `AGENTS.md` is canonical; `CLAUDE.md` is a pointer so Claude Code loads it. Read order, non-negotiables, commands.
 - **Knowledge** — `docs/`: brief, charter, architecture, constraints, cost, glossary, backlog, decisions (ADRs), incidents, AI logs, templates. One owner per fact.
 - **Index and state** — `docs/context-map.md` maps every decision to its source and lists what is open; `docs/status.md` records the current ticket, branch, PR and blockers.
 
@@ -26,7 +26,7 @@ Rules:
 
 Do not restate project context in a new-session prompt. The prompt should:
 
-- point the agent at `docs/status.md` and `docs/prompts/cold-start.md`; Claude Code loads `CLAUDE.md` automatically, while other agents may need it named explicitly;
+- point the agent at `docs/status.md` and `docs/prompts/cold-start.md`; Claude Code loads `CLAUDE.md`, which points to `AGENTS.md`; other agents should be pointed at `AGENTS.md` explicitly;
 - state the current task;
 - add only personal or working context that is deliberately not stored in the repository — for example, unfamiliarity with a language, or who commits.
 
@@ -72,6 +72,10 @@ The author is practising, not only shipping. Default to mentoring, not autopilot
 - At the start of each work item, agree who drives: the agent takes plumbing and boilerplate, the author takes core logic; either side can take a whole slice on request.
 - Brief before building: what, why, and the two or three concepts involved. One concept at a time.
 - Explain the why before the how; narrate decisions and diffs.
+- Explain unfamiliar framework types and APIs before using them. Do not assume the author shares the agent's familiarity with a library: define the term first, then use it.
+- Show a worked example with the value it produces — a short snippet plus the object, tree or output that results — rather than only describing behaviour.
+- Walk one method, test or concept per step, and stop for the author's go-ahead before the next.
+- Ask clarifying questions about the depth of explanation and the author's prior familiarity instead of guessing.
 - When the author asks the agent to implement, do it with a short design note and a walkthrough; the author reviews before commit.
 - Review together: the author explains the change back; the agent flags what a senior reviewer would.
 - One decision at a time; recommendation first; no quizzes on untaught material.
@@ -82,7 +86,7 @@ The author is practising, not only shipping. Default to mentoring, not autopilot
 
 External skill packs are **checklists, never policy**. Precedence:
 
-`docs/constraints.md` and `CLAUDE.md` non-negotiables > `docs/charter.md` > `docs/decisions/` ADRs > this file > ticket acceptance criteria > external skills.
+`docs/constraints.md` and `AGENTS.md` non-negotiables > `docs/charter.md` > `docs/decisions/` ADRs > this file > ticket acceptance criteria > external skills.
 
 On conflict the repository wins; record the deviation in the plan and PR. If a skill exposes a genuine gap, that becomes a ticket or ADR — never a silent adoption. A skill may not modify files outside the ticket's approved paths; document changes are proposed for approval.
 
@@ -105,7 +109,7 @@ Manual pilot only: no plugin, no hooks, no auto-invocation. Load at most one or 
 - `domain-modeling` — one session before 2b/3; write to `docs/glossary.md` and `docs/decisions/`.
 - `to-tickets` — tracer-bullet and blocking-edge thinking; keep the combined backlog (deliberate deviation).
 - `code-review` — borrow the Standards/Spec split into one repo-owned review checklist; do not load two review skills.
-- `writing-for-agents` — audit `CLAUDE.md` and `docs/prompts/cold-start.md`.
+- `writing-for-agents` — audit `AGENTS.md`, `CLAUDE.md` and `docs/prompts/cold-start.md`.
 
 Skip `/build auto`, `/ship`, `implement-spec`, `improve-codebase-architecture`, `triage`, `setup-matt-pocock-skills`, and `grill-me` as a default. One owner per gate; never install both packs.
 

@@ -62,7 +62,23 @@ Order: **2a → 2b → 2c → 2d**. Each sub-ticket is its own branch and PR; th
 - Tenant-consistent foreign keys and unique indexes.
 - Integration tests with tenants A and B: cross-tenant reads and writes fail.
 
-**Done when:** isolation tests pass in CI.
+**Done when:** isolation and endpoint-filter tests pass in CI; the startup guard test passes.
+
+#### Slice 3b — Tenant-context population (next)
+
+**Goal:** populate the scoped tenant context on public HTTP requests and guard tenant route groups.
+
+- `MapTenantGroup` creates a tenant route group, attaches the slug-resolution endpoint filter and marker metadata.
+- The filter reads the `slug` route value, resolves it with `TenantResolver`, sets `ITenantContextSetter`, and returns 404 when no tenant exists.
+- The startup guard enumerates `IEndpointRouteBuilder.DataSources` and fails fast when a route under a tenant prefix lacks the marker.
+- Register `ITenantContextSetter` as a forwarder to the scoped `TenantContext`; register `TenantResolver` scoped.
+- Tests: a valid slug resolves and sets the context; an unknown slug returns 404; a missing or empty slug returns 404; the startup guard catches an unmarked tenant route; the full API suite stays green.
+
+**Design:** ADR 0009.
+
+**Out of scope:** the admin membership-resolution filter (2b), product-facing tenant endpoints (tests use a minimal test route), schema changes and deployment.
+
+**Done when:** endpoint-filter and startup-guard tests pass in CI, and `dotnet ef migrations has-pending-model-changes` remains clean.
 
 ### Ticket 2b — Authentication
 
