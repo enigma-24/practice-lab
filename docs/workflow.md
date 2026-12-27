@@ -147,6 +147,10 @@ The rule: **rebase local, merge published.**
 - Image build and push on main.
 - Deploy on merge.
 
+### Required check names
+
+When configuring required checks in a GitHub ruleset, use the exact check-run `name` reported by the GitHub Actions API for the commit. For this repository, the required names are the job names: `.NET build and test`, `AI tests`, `Compose config`, and `Web lint, build and tests`. Do not include the workflow display prefix (`CI /`) or the event label (`(pull_request)`) shown in the pull request UI. If a required check stays pending while the UI shows successful runs, inspect `GET /repos/{owner}/{repo}/commits/{sha}/check-runs` and compare each run's `name`, `app.slug`, and `conclusion` with the ruleset. The commit-status endpoint (`/status`) reports a separate kind of status and does not list Actions check runs.
+
 ## ADRs
 
 Significant decisions get a numbered ADR in `docs/decisions/`. Settled decisions are not re-litigated without a new ADR that supersedes the old one.
