@@ -29,6 +29,21 @@ public static class TenantRoutes
     public const string GroupPrefix = RoutePrefix + "/{" + SlugParameter + "}";
 
     /// <summary>
+    /// Creates the public tenant route group: the <see cref="GroupPrefix"/> prefix, the
+    /// slug-resolution filter that populates the tenant context, and the marker the startup
+    /// guard looks for. Feature modules map their routes on the returned group.
+    /// </summary>
+    public static RouteGroupBuilder MapTenantGroup(this IEndpointRouteBuilder endpoints)
+    {
+        ArgumentNullException.ThrowIfNull(endpoints);
+
+        return endpoints
+            .MapGroup(GroupPrefix)
+            .AddEndpointFilter<TenantSlugEndpointFilter>()
+            .WithMetadata(TenantRouteMetadata.Instance);
+    }
+
+    /// <summary>
     /// Startup guard for the tenant route graph: every routed endpoint under
     /// <see cref="RoutePrefix"/> must carry <see cref="TenantRouteMetadata"/>, and a marked
     /// endpoint must carry the <c>slug</c> route value the filter reads. All violations are

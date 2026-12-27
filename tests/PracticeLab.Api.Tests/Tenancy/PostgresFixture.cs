@@ -11,6 +11,9 @@ public sealed class PostgresFixture : IAsyncLifetime
 
     private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:17").WithDatabase("practicelab_tests").Build();
 
+    /// <summary>Connection string for tests that build their own host against this container.</summary>
+    public string ConnectionString => _container.GetConnectionString();
+
     public async Task InitializeAsync()
     {
         await _container.StartAsync();
