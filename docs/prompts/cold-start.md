@@ -4,7 +4,7 @@ Run this at the start of a new session or when handing the repository to another
 
 ## Read
 
-1. `CLAUDE.md` — non-negotiables, conventions, commands.
+1. `AGENTS.md` — non-negotiables, conventions, commands. Claude Code loads `CLAUDE.md`, which points here.
 2. The files in its "Read first" list, in that order — including `docs/workflow.md` for process, mentoring mode and skill gates.
 3. `docs/status.md` — current ticket, branch and blockers.
 4. `docs/context-map.md` — settled and open decisions.

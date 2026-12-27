@@ -12,12 +12,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString);
 });
 
-// Scoped: one TenantContext per request. The tenant filter writes it and the
-// AppDbContext reads it, so both must share this instance.
-builder.Services.AddScoped<TenantContext>();
-// Forward the read capability to the scoped instance above. Registering the
-// interface separately would create a second object and break the sharing.
-builder.Services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
+// Scoped tenant context plumbing: one TenantContext per request, shared by the
+// tenant filter, the DbContext and the resolver.
+builder.Services.AddTenancy();
 
 builder.Services.AddHealthChecks().AddCheck<PostgresHealthCheck>("postgres", tags: ["ready"]);
 
@@ -31,6 +28,11 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains("ready")
 });
+
+// Fail startup if a tenant route was mapped without MapTenantGroup.
+// Must run after every route is mapped: the guard reads the endpoint graph as
+// it exists at call time.
+app.EnsureTenantRoutesAreMarked();
 
 app.Run();
 
