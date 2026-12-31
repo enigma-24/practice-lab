@@ -67,6 +67,12 @@ Run from the repository root unless noted.
 - Commits: imperative and scoped; PRs state what, why, how tested.
 - Secrets via environment variables or GitHub Secrets; never committed.
 
+## NuGet package changes
+
+- The agent identifies any NuGet packages needed for a task and reports each package ID, proposed version, and purpose to the author.
+- The author adds NuGet package references. The agent must not add, remove, or change package references and must not run `dotnet add package` or another package-manager command that edits project dependency declarations.
+- After the author adds the references, the agent may restore, build, test, and audit the dependencies as needed.
+
 ## Session start
 
 Read the files in "Read first" and the current ticket. For any non-trivial task, run the cold-start protocol in `docs/prompts/cold-start.md` before writing code. Do not re-litigate settled decisions without a new ADR that supersedes the old one.
