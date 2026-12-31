@@ -45,7 +45,7 @@ Agent context is git-tracked Markdown in three layers: an entry point (`AGENTS.m
 - Azure hosting service (Container Apps vs App Service) — decide at first deploy.
 - AI feature 1 rubric and pass threshold.
 - Whether to add Bicep/Terraform for infrastructure as code.
-- Delegated implementation defaults — ADR 0001 (token lifetimes, password policy, lockout), ADR 0002 (v1 payment defaults), and ticket 1 (ports, Node 22, Postgres 17, Compose path); they settle at the named ticket.
+- Delegated implementation defaults — ADR 0002 (v1 payment defaults); settle at ticket 5. Identity defaults are recorded in ADR 0001; the session enforcement design and implementation remain pending. Ticket 1 defaults are settled in the backlog.
 
 ## Cold-start checklist
 

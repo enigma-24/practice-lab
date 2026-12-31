@@ -20,6 +20,15 @@ Use ASP.NET Core Identity with OpenIddict for OIDC-compliant tokens.
 - Email confirmation, password reset and a password-changed notification are in scope (transport in ADR 0006).
 - Tenant switching, token lifetimes, password policy and lockout are ticket-2 implementation details.
 
+## Ticket 2b implementation defaults
+
+- Passwords require at least 12 characters, at least one digit, at least one lowercase letter, at least one uppercase letter, and at least one non-alphanumeric character. ASP.NET Core Identity hashes passwords.
+- Lockout is enabled for new users after five failed attempts for 15 minutes.
+- The current staff application cookie is HTTP-only, SameSite=Lax, expires after eight hours with sliding renewal, and is marked Secure outside Development. This is the current implementation and is pending alignment with the session policy below.
+- Current token lifetimes are 15 minutes for access tokens, 10 minutes for identity tokens, and 14 days for refresh tokens with OpenIddict's sliding refresh-token behavior. The refresh-token setting is pending alignment with the session policy below.
+- **Session policy:** require reauthentication after 24 hours without activity and no later than 48 hours after the initial sign-in. Before implementation, propose an enforcement design for author review. It must define what counts as activity and show how both limits apply across Identity-cookie renewal and OIDC token refresh, so neither can extend the session past either limit. Implementation is pending.
+- Development uses OpenIddict development certificates. Startup fails outside Development until signing and encryption certificates are configured; production certificate provisioning remains a deployment prerequisite.
+
 ## Consequences
 
 - Fully in the .NET stack; no external IdP cost or dependency.
