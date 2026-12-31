@@ -21,6 +21,7 @@ public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
 
         DbContextOptions<AppDbContext> options = new DbContextOptionsBuilder<AppDbContext>()
             .UseNpgsql(connectionString)
+            .UseOpenIddict()
             .Options;
 
         // Design time has no request and therefore no tenant. The unresolved

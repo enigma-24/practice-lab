@@ -82,7 +82,7 @@ public sealed class TenantRouteGroupTests(PostgresFixture fixture)
         WebApplicationBuilder builder = WebApplication.CreateBuilder();
         builder.WebHost.UseTestServer();
         builder.Services.AddDbContext<AppDbContext>(options =>
-            options.UseNpgsql(fixture.ConnectionString));
+            options.UseNpgsql(fixture.ConnectionString).UseOpenIddict());
         builder.Services.AddTenancy();
 
         WebApplication app = builder.Build();

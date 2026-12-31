@@ -53,6 +53,7 @@ public sealed class TenantFilterModelTests
         // variables for anything that actually connects.
         DbContextOptions<AppDbContext> options = new DbContextOptionsBuilder<AppDbContext>()
             .UseNpgsql("Host=localhost;Database=model_tests")
+            .UseOpenIddict()
             .Options;
 
         return new AppDbContext(options, new TenantContext());

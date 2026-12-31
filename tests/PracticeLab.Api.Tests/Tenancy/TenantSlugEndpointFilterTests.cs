@@ -53,6 +53,7 @@ public sealed class TenantSlugEndpointFilterTests
         // credentials out of committed files.
         DbContextOptions<AppDbContext> options = new DbContextOptionsBuilder<AppDbContext>()
             .UseNpgsql("Host=localhost;Database=filter_tests")
+            .UseOpenIddict()
             .Options;
 
         return new AppDbContext(options, new TenantContext());

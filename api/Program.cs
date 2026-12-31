@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using PracticeLab.Api.Data;
+using PracticeLab.Api.Authentication;
 using PracticeLab.Api.Tenancy;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,16 +10,21 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 {
     string connectionString = builder.Configuration.GetConnectionString("PracticeLab")
         ?? throw new InvalidOperationException("Connection string 'PracticeLab' is not configured.");
-    options.UseNpgsql(connectionString);
+    // Register OpenIddict's EF entities alongside Identity in this context.
+    options.UseNpgsql(connectionString).UseOpenIddict();
 });
 
 // Scoped tenant context plumbing: one TenantContext per request, shared by the
 // tenant filter, the DbContext and the resolver.
 builder.Services.AddTenancy();
+builder.Services.AddStaffAuthentication(builder.Environment);
 
 builder.Services.AddHealthChecks().AddCheck<PostgresHealthCheck>("postgres", tags: ["ready"]);
 
 var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapGet("/", () => "PracticeLab API");
 

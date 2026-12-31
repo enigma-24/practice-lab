@@ -50,7 +50,9 @@ public sealed class PostgresFixture : IAsyncLifetime
     private AppDbContext CreateDbContext(TenantContext tenantContext)
     {
         DbContextOptions<AppDbContext> options = new DbContextOptionsBuilder<AppDbContext>()
-                                                    .UseNpgsql(_container.GetConnectionString()).Options;
+                                                    .UseNpgsql(_container.GetConnectionString())
+                                                    .UseOpenIddict()
+                                                    .Options;
 
         return new AppDbContext(options, tenantContext);
     }
